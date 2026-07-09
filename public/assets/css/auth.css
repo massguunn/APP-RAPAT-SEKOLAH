@@ -1,0 +1,87 @@
+body {
+    background: #ececec;
+    font-family: Poppins, sans-serif;
+}
+
+.auth-wrapper {
+    min-height: 100vh;
+}
+
+.left-panel {
+    background: #0d2d63;
+    color: white;
+    position: relative;
+}
+
+.left-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 30px;
+}
+
+.logo {
+    width: 140px;
+    margin-bottom: 20px;
+}
+
+.left-content h2 {
+    font-weight: 700;
+}
+
+.left-content h4 {
+    margin-bottom: 40px;
+}
+
+.description {
+    margin-top: 20px;
+}
+
+.description h3 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.description p {
+    margin-top: 20px;
+    line-height: 30px;
+}
+
+.bottom-image {
+    width: 90%;
+    margin-top: auto;
+}
+
+.right-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    width: 500px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 50px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.login-card h1 {
+    font-size: 38px;
+
+    font-weight: 700;
+
+    text-align: center;
+}
+
+.login-card p {
+    text-align: center;
+
+    margin-bottom: 40px;
+}
