@@ -73,6 +73,7 @@
 
     </div>
 
+
     <div class="row">
 
         <!-- Informasi -->
@@ -106,7 +107,11 @@
 
             </div>
 
+
+
         </div>
+
+        
 
         <!-- Statistik -->
 
@@ -115,6 +120,25 @@
             @include('rapat.detail-peserta')
 
         </div>
+
+        <a href="{{ route('peserta.index',$rapat->id) }}"
+            class="btn btn-primary">
+         
+             <i class="fa-solid fa-users"></i>
+         
+             Kelola Peserta
+         
+         </a>
+
+         <a href="{{ route('presensi.index',$rapat->id) }}"
+            class="btn btn-success">
+         
+             <i class="fa-solid fa-user-check me-2"></i>
+         
+             Presensi
+         
+         </a>
+
 
     </div>
 

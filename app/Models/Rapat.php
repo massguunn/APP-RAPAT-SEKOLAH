@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use App\Models\User;
-
+use App\Models\PesertaRapat;
 use Illuminate\Database\Eloquent\Model;
 
 class Rapat extends Model
@@ -21,13 +21,20 @@ class Rapat extends Model
         'created_by'
     ];
 
-    public function pembuat()
+    // User yang membuat rapat
+    public function creator()
     {
-        return $this->belongsTo(User::class,'created_by');
+        return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function creator()
+    // Daftar peserta rapat
+    public function peserta()
+    {
+        return $this->hasMany(PesertaRapat::class, 'rapat_id');
+    }
+
+    public function presensi()
 {
-    return $this->belongsTo(User::class,'created_by');
+    return $this->hasMany(PresensiRapat::class);
 }
 }

@@ -32,14 +32,14 @@
         </li>
 
         <li>
-            <a href="#">
+            <a href="notulen.index">
                 <i class="fa-solid fa-file-lines"></i>
                 Notulen
             </a>
         </li>
 
         <li>
-            <a href="#">
+            <a href="peserta.index">
                 <i class="fa-solid fa-users"></i>
                 Peserta Rapat
             </a>
@@ -60,7 +60,7 @@
         </li>
 
         <li>
-            <a href="#">
+            <a href="pengaturan">
                 <i class="fa-solid fa-gear"></i>
                 Pengaturan
             </a>

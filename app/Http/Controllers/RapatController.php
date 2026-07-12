@@ -112,8 +112,8 @@ public function update(Request $request, Rapat $rapat)
     {
         $rapat->delete();
 
-        return redirect()
-            ->route('rapat.index')
-            ->with('success', 'Jadwal rapat berhasil dihapus.');
+    return redirect()
+        ->route('rapat.index')
+        ->with('success', 'Jadwal rapat berhasil dihapus.');
     }
 }

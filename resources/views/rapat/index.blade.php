@@ -170,9 +170,21 @@
                              <i class="fa-solid fa-pen"></i>
                          </a>
 
-                        <button class="btn btn-sm btn-danger">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+                         <form action="{{ route('rapat.destroy', $item->id) }}"
+                            method="POST"
+                            class="d-inline">
+                      
+                          @csrf
+                          @method('DELETE')
+                      
+                          <button type="submit"
+                                  class="btn btn-sm btn-danger btn-delete">
+                      
+                              <i class="fa-solid fa-trash"></i>
+                      
+                          </button>
+                      
+                      </form>
 
                     </td>
 
@@ -209,5 +221,49 @@
     {{ $rapat->withQueryString()->links() }}
 
 </div>
+
+<script>
+
+    document.querySelectorAll('.btn-delete').forEach(button => {
+    
+        button.addEventListener('click', function(e){
+    
+            e.preventDefault();
+    
+            const form = this.closest('form');
+    
+            Swal.fire({
+    
+                title: 'Hapus Jadwal?',
+    
+                text: 'Data yang dihapus tidak dapat dikembalikan.',
+    
+                icon: 'warning',
+    
+                showCancelButton: true,
+    
+                confirmButtonColor: '#dc3545',
+    
+                cancelButtonColor: '#6c757d',
+    
+                confirmButtonText: 'Ya, Hapus',
+    
+                cancelButtonText: 'Batal'
+    
+            }).then((result) => {
+    
+                if(result.isConfirmed){
+    
+                    form.submit();
+    
+                }
+    
+            });
+    
+        });
+    
+    });
+    
+    </script>
 
 @endsection
