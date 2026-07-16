@@ -37,4 +37,9 @@ class Rapat extends Model
 {
     return $this->hasMany(PresensiRapat::class);
 }
+
+public function notulen()
+{
+    return $this->hasOne(Notulen::class, 'rapat_id');
+}
 }

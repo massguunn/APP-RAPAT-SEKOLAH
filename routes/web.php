@@ -29,7 +29,26 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 // kode untuk Route Dashboard
 Route::middleware('auth')->group(function () {
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+/*
+|--------------------------------------------------------------------------
+| DASHBOARD
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/dashboard', [DashboardController::class,'index'])
+    ->name('admin.dashboard');
+
+Route::get('/wali/dashboard', [DashboardController::class,'waliDashboard'])
+    ->name('wali.dashboard');
+
+Route::get('/komite/dashboard', [DashboardController::class,'komiteDashboard'])
+    ->name('komite.dashboard');
+
+Route::get('/kepala/dashboard', [DashboardController::class,'kepalaDashboard'])
+    ->name('kepala.dashboard');
+
+});
+
 
 Route::get('/calendar/events', [DashboardController::class, 'events'])->name('calendar.events');
     
@@ -43,7 +62,36 @@ Route::put('/rapat/{rapat}', [RapatController::class, 'update'])->name('rapat.up
 });
 
 //kode untuk route notulen
-Route::get('/notulen', [NotulenController::class, 'index'])->name('notulen');
+Route::middleware('auth')->group(function () {
+
+Route::get('/notulen', [NotulenController::class, 'index'])
+    ->name('notulen.index');
+
+Route::get('/notulen/create', [NotulenController::class, 'create'])
+    ->name('notulen.create');
+
+Route::post('/notulen', [NotulenController::class, 'store'])
+    ->name('notulen.store');
+    
+Route::get('/notulen/{notulen}/edit', [NotulenController::class, 'edit'])
+    ->name('notulen.edit');
+
+Route::put('/notulen/{notulen}', [NotulenController::class, 'update'])
+    ->name('notulen.update');
+
+Route::get('/notulen/{notulen}', [NotulenController::class, 'show'])
+        ->name('notulen.show');
+
+Route::delete('/notulen/{notulen}', [NotulenController::class, 'destroy'])
+    ->name('notulen.destroy');
+
+    Route::get('/notulen/{notulen}/cetak',
+    [NotulenController::class,'cetak'])
+    ->name('notulen.cetak');
+
+
+});
+
 
 //kode untuk route peserta rapat 
 Route::middleware('auth')->group(function () {
@@ -67,7 +115,6 @@ Route::put('/peserta/{peserta}', [PesertaRapatController::class, 'update'])
 
 //kode untuk route pengaturan
 Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan');
-Route::get('/notulen', [NotulenController::class, 'index'])->name('notulen');
 
 
 //kode untuk route presensi

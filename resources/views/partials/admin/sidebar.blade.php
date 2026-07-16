@@ -24,26 +24,26 @@
             </a>
         </li>
 
-        <li>
+        {{-- <li>
             <a href="#">
                 <i class="fa-solid fa-clipboard"></i>
                 Rapat Saya
             </a>
-        </li>
+        </li> --}}
 
         <li>
-            <a href="notulen.index">
+            <a href="notulen">
                 <i class="fa-solid fa-file-lines"></i>
                 Notulen
             </a>
         </li>
 
-        <li>
-            <a href="peserta.index">
+        {{-- <li>
+            <a href="peserta">
                 <i class="fa-solid fa-users"></i>
                 Peserta Rapat
             </a>
-        </li>
+        </li> --}}
 
         <li>
             <a href="#">

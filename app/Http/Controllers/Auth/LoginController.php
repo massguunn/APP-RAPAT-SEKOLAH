@@ -26,11 +26,32 @@ class LoginController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials, $request->remember)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
 
             $request->session()->regenerate();
 
-            return redirect()->intended('/dashboard');
+            $user = Auth::user();
+
+            switch ($user->role) {
+
+                case 'admin':
+                    return redirect()->route('admin.dashboard');
+
+                case 'wali_murid':
+                    return redirect()->route('wali.dashboard');
+
+                case 'komite':
+                    return redirect()->route('komite.dashboard');
+
+                case 'kepala_sekolah':
+                    return redirect()->route('kepala.dashboard');
+
+                default:
+                    Auth::logout();
+
+                    return redirect()->route('login')
+                        ->with('error', 'Role pengguna tidak dikenali.');
+            }
         }
 
         return back()->withErrors([

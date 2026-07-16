@@ -13,18 +13,21 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('rapat_id')
-                  ->constrained('rapat')
-                  ->cascadeOnDelete();
+                ->unique()
+                ->constrained('rapat')
+                ->cascadeOnDelete();
 
-            $table->longText('hasil_rapat');
+            $table->string('judul');
+
+            $table->longText('isi');
 
             $table->longText('keputusan')->nullable();
 
-            $table->longText('tindak_lanjut')->nullable();
+            $table->string('lampiran')->nullable();
 
             $table->foreignId('dibuat_oleh')
-                  ->constrained('users')
-                  ->cascadeOnDelete();
+                ->constrained('users')
+                ->cascadeOnDelete();
 
             $table->timestamps();
 
